@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tag Filter &amp; Slug Normalizer</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <main class="container">
+    <h1>Tag Filter &amp; Slug Normalizer</h1>
+
+    <!-- Form for adding a normalized tag or clearing active tag filters -->
+    <form id="tag-form" class="tag-form" novalidate>
+      <label for="tag-input">Add a tag:</label>
+      <input
+        id="tag-input"
+        name="tag"
+        type="text"
+        placeholder="e.g. Web Dev!!"
+        autocomplete="off"
+      />
+      <button type="submit">Add Tag</button>
+      <button type="button" id="clear-btn">Clear Filters</button>
+    </form>
+
+    <!-- Live feedback or validation error message -->
+    <p id="status-msg" class="status-msg" aria-live="polite"></p>
+
+    <!-- Clickable tag chips will be rendered here by JavaScript -->
+    <section aria-label="Filter by tags">
+      <h2>Tags</h2>
+      <div id="tag-list" class="tag-list"></div>
+    </section>
+
+    <!-- List of items; data-tags holds comma-separated tags for each item -->
+    <section aria-label="Items">
+      <h2>Items</h2>
+      <ul id="item-list" class="item-list">
+        <li data-tags="javascript,dom">Event Bubbling Notes</li>
+        <li data-tags="javascript,async">Promises &amp; Fetch Guide</li>
+        <li data-tags="css,dom">Flexbox &amp; ClassList Basics</li>
+        <li data-tags="javascript,dom,async">Async UI Patterns</li>
+      </ul>
+      <p id="empty-msg" class="empty-msg is-hidden">No matching items</p>
+    </section>
+  </main>
+
+  <!-- type="module" lets main.js import functions and classes from other JS files -->
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>
